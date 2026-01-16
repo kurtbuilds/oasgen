@@ -96,8 +96,24 @@ impl_oa_schema!(f32, Schema::new_number());
 impl_oa_schema!(f64, Schema::new_number());
 
 impl_oa_schema!(String, Schema::new_string());
+impl_oa_schema!(&str, Schema::new_string());
 
 impl<T> OaSchema for Vec<T>
+where
+    T: OaSchema,
+{
+    fn schema() -> Schema {
+        let inner = T::schema();
+        Schema::new_array(inner)
+    }
+
+    fn schema_ref() -> ReferenceOr<Schema> {
+        let inner = T::schema_ref();
+        ReferenceOr::Item(Schema::new_array(inner))
+    }
+}
+
+impl<T, const N: usize> OaSchema for [T; N]
 where
     T: OaSchema,
 {
