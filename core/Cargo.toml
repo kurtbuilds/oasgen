@@ -15,7 +15,7 @@ documentation = "https://docs.rs/oasgen"
 inventory = "0.3.13"
 openapiv3-extended.workspace = true
 serde_json = "1.0.100"
-actix-web = { version = "4.3.1", optional = true }
+actix-web = { version = "4.3.1", default-features = false, optional = true }
 axum = { version = "0.8.1", optional = true }
 uuid = { optional = true, version = "1.4.0" }
 chrono = { optional = true, version = "0.4.26" }
